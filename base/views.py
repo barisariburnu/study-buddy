@@ -21,7 +21,7 @@ def login_page(request):
         try:
             User.objects.get(email=email)
         except:
-            messages.error(request, 'User does not exists!')
+            messages.error(request, 'User does not exist!')
 
         user = authenticate(request, email=email, password=password)
 
@@ -29,7 +29,7 @@ def login_page(request):
             login(request, user)
             return redirect('home')
         else:
-            messages.error(request, 'Email OR password does not exists!')
+            messages.error(request, 'Invalid email or password!')
 
     context = {'page': page}
     return render(request, 'base/login_register.html', context=context)
@@ -112,7 +112,6 @@ def create_room(request):
     if request.method == 'POST':
         topic_name = request.POST.get('topic')
         topic, created = Topic.objects.get_or_create(name=topic_name)
-        print('baris')
         Room.objects.create(
             host=request.user,
             topic=topic,
